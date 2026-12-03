@@ -4,6 +4,22 @@
 
 Stand: 12.10.2026 abends · Branch `linux-voice` · Fork `Gschirr/coucou` (Upstream `Louis-CFM/coucou` als Remote `upstream`)
 
+## ⚠️ Ruht seit 03.12.2026 (Entscheidung Stefan) – vor dem Weiterbauen neu bewerten
+
+Befund vom 03.12.2026 (wintermute, aus `git log`, Quelltext und `CHANGELOG.md` von `upstream/main` gelesen, nichts ausprobiert):
+
+- `upstream/main` ist 747 Commits weiter als `linux-voice` (gemeinsame Basis `0dffbaf`, 12.10.2026; upstream zuletzt 24.11.2026). Windows und Linux 0.6.0 erschien am 21.11.2026.
+- Upstream deckt Teile dieses Plans selbst ab:
+  - Diktat „Flow“ in jede App, auch unter Wayland, Spracherkennung lokal (Parakeet TDT 0.6B v3, etwa 670 MB; `windows/src-tauri/src/flow/`, `speech/`). Deckt Ziel 4 (Mikrofon-Knopf) ab und mehr. Deutsch ungeprüft.
+  - „OK Coucou“ mit Weckwort, Antwort gesprochen (`windows/src-tauri/src/voice/`). Braucht einen Anthropic-API-Key, nicht das Abo. Deckt Ziel 3 teilweise ab.
+  - Chat über das Abo ohne API-Key per `claude -p` (CHANGELOG „Chat on your Claude plan, no API key“). Deckt Task 2 ab.
+  - herdr-Panes (`windows/src-tauri/src/herdr.rs`).
+- Nicht in upstream: Freigabe per Sprache (Ziel 1, upstream schließt das bewusst aus) und „sag <Session>: …“ (Ziel 2).
+- Seit 27.10.2026 laufen Stefans Sessions auf der devbox in herdr statt lokal in kitty. Der Anweisungs-Weg dieses Plans (`kitten @ send-text`) trifft sie nicht.
+- Coucou ist auf wintermute nicht installiert. Die Modelle aus Task 0 liegen weiter in `~/.local/share/coucou/models/`, die Build-Pakete aus „Nächste Schritte“ Punkt 1 sind installiert.
+
+Empfehlung der Session, nicht entschieden: vor dem Weiterbauen upstream mergen, 0.6 ausprobieren und den Fork auf die Lücke zuschneiden (Freigabe per Sprache, „sag <Session>“ über herdr, eventuell „OK Coucou“ über das Abo). Das ist ein neuer Plan auf Stufe L. Die „Nächsten Schritte“ unten gelten bis dahin nicht.
+
 ## Current State
 
 - ✅ Design-Spec: `docs/superpowers/specs/2026-10-12-linux-voice-design.md`
